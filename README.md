@@ -1,6 +1,9 @@
 # ROVE data
 
-Map data that the ROVE iOS app downloads when it's needed. The app checks each file's size and SHA-256 against the catalog built into it, so files here change only alongside an app update.
+Map data that the ROVE iOS app downloads when it's needed.
+
+- `catalog.json`: the list of files (size, SHA-256, id range for each city). The app checks it at most once a day, so new cities can be added without an app update.
+- `catalog.sig`: an Ed25519 signature of `catalog.json`. The app only accepts a catalog signed with ROVE's key and newer than the one it has, and only files that match the catalog's size and SHA-256.
 
 - `places/US-places.bin`: US cities and towns (US Census Bureau 2024 cartographic boundary places, public domain).
 - `neighbourhoods/<city>.bin`: one city's neighbourhoods.
